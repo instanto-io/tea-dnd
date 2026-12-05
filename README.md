@@ -176,12 +176,17 @@ Java application and run the same browser tests. Mouse dragging is checked in Ch
 WebKit; single-finger touch dragging is checked with Chromium’s browser input emulation.
 Physical iOS and Android devices have not yet been verified.
 
-Use one finger on the drag handle for touch dragging. Give custom handles `touch-action: none`
-in CSS so the browser does not take over the gesture for scrolling; the showcase already does
-this. Multi-finger dragging is not supported. Keyboard dragging and a modern Pointer Events
-implementation are not included. Legacy IE and Opera strategies now use standard browser behavior;
-those obsolete browsers are not supported. Operating-system file drag-and-drop is
-outside this library's scope.
+## Input support
+
+Tea DnD targets modern GWT 2.13.1 and supports mouse dragging plus single-finger
+HTML5 touch dragging. Custom handles should set `touch-action: none` so the
+browser does not take over the gesture for scrolling; the showcase already does
+this.
+
+Multi-finger dragging and Pointer Events are not part of this alpha. Keyboard
+dragging, native HTML5 drag-and-drop and operating-system file drops are outside
+the library's scope. Legacy IE and Opera strategies now use standard browser
+behavior; those obsolete browsers are not supported.
 
 ## Build and run the showcase
 
