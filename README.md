@@ -178,10 +178,10 @@ Physical iOS and Android devices have not yet been verified.
 
 ## Input support
 
-Tea DnD targets modern GWT 2.13.1 and supports mouse dragging plus single-finger
-HTML5 touch dragging. Custom handles should set `touch-action: none` so the
-browser does not take over the gesture for scrolling; the showcase already does
-this.
+Tea DnD targets modern GWT 2.13.1 and TeaVM, and supports mouse dragging plus
+single-finger HTML5 touch dragging. Custom handles should set `touch-action: none`
+so the browser does not take over the gesture for scrolling; the showcase
+already does this.
 
 Multi-finger dragging and Pointer Events are not part of this alpha. Keyboard
 dragging, native HTML5 drag-and-drop and operating-system file drops are outside
