@@ -9,9 +9,9 @@ be placed, and Java event handlers let the application accept, reject or record 
 This makes the library useful for editable lists, task boards and movable panels in DOM-based
 applications that expose GWT-compatible widgets.
 
-Tea DnD does not introduce a canvas or an application framework. GWT builds use GWT’s widgets;
-TeaVM builds use the same library sources through [teavm-compat](https://github.com/instanto-io/teavm-compat).
-The application continues to own its data, templates and persistence.
+GWT builds use GWT’s widgets; TeaVM builds use the same library sources through
+[teavm-compat](https://github.com/instanto-io/teavm-compat). The application
+continues to own its data, templates and persistence.
 
 Try the [TeaVM showcase](https://instanto-io.github.io/tea-dnd/) or the
 [GWT showcase](https://instanto-io.github.io/tea-dnd/gwt/).
@@ -58,8 +58,7 @@ between panels, so the widget must satisfy all of the following:
 - interactive children have a separate drag handle, or the drag gesture will take their input;
 - an empty drop target has a non-zero CSS size and can accept child widgets.
 
-Arbitrary template DOM and independently managed elements are not automatically widgets. This
-alpha does not provide a general adapter for them; wrap the interactive element in a widget you
+Wrap interactive template DOM and independently managed elements in a widget you
 control, or keep the move inside the framework that owns the node.
 
 A drop target is compatible when it is registered with a `DropController` and its container accepts
@@ -150,15 +149,15 @@ drag.addDragHandler(new DragHandlerAdapter() {
 });
 ```
 
-The library moves widgets, not database records. Your application decides when and how to save
-an accepted change. Call `makeNotDraggable(widget)` when removing a draggable component, and
+Persistence stays in the application: update and save the model when you receive
+the drag event. Call `makeNotDraggable(widget)` when removing a draggable component, and
 `unregisterDropController(controller)` when disposing a target.
 
 ## Styles and browser assets
 
 Controller construction injects the small default stylesheet once. No external JavaScript
-library, CDN request or asset-staging step is required. Consequently this port has no separate
-WebJar: its behavior is compiled Java and its styles are embedded in the library.
+library, CDN request or asset-staging step is required; the behavior is compiled Java and the
+styles are embedded in the library.
 
 The original `dragdrop-*` CSS names are retained so applications can style handles, selected
 items, active drop targets and position indicators. Tea DnD removes the old stylesheet’s global
@@ -181,8 +180,8 @@ Use one finger on the drag handle for touch dragging. Give custom handles `touch
 in CSS so the browser does not take over the gesture for scrolling; the showcase already does
 this. Multi-finger dragging is not supported. Keyboard dragging and a modern Pointer Events
 implementation are not included. Legacy IE and Opera strategies now use standard browser behavior;
-those obsolete browsers are not supported. This is widget movement within a page, not operating
-system file drag-and-drop.
+those obsolete browsers are not supported. Operating-system file drag-and-drop is
+outside this library's scope.
 
 ## Build and run the showcase
 
