@@ -7,7 +7,7 @@ with the original `com.allen_sauer.gwt.dnd` packages and controller API.
 A draggable item is an existing GWT widget. A drop controller decides where that widget can
 be placed, and Java event handlers let the application accept, reject or record the move.
 This makes the library useful for editable lists, task boards and movable panels in DOM-based
-applications, including Verrai applications that expose GWT-compatible widgets.
+applications that expose GWT-compatible widgets.
 
 Tea DnD does not introduce a canvas or an application framework. GWT builds use GWT’s widgets;
 TeaVM builds use the same library sources through [teavm-compat](https://github.com/instanto-io/teavm-compat).
@@ -44,6 +44,27 @@ For GWT, use `tea-dnd-gwt` instead and inherit the module in your application’
 
 The original module name, `com.allen_sauer.gwt.dnd.gwt-dnd`, is also retained.
 TeaVM applications do not need a GWT module descriptor.
+
+## What counts as a compatible widget
+
+A draggable item must be a real GWT `Widget`, not a raw DOM node. On TeaVM it must come from a
+GWT-compatible widget library compiled through `teavm-compat`. The library moves the widget
+between panels, so the widget must satisfy all of the following:
+
+- it is attached to the DOM inside the boundary panel;
+- its parent panel allows the widget to be removed and reinserted;
+- it has a visible, laid-out element (a `display: none` widget cannot be dragged);
+- the application or template does not recreate or reparent the element behind the library's back;
+- interactive children have a separate drag handle, or the drag gesture will take their input;
+- an empty drop target has a non-zero CSS size and can accept child widgets.
+
+Arbitrary template DOM and independently managed elements are not automatically widgets. This
+alpha does not provide a general adapter for them; wrap the interactive element in a widget you
+control, or keep the move inside the framework that owns the node.
+
+A drop target is compatible when it is registered with a `DropController` and its container accepts
+child widgets. Native HTML5 drag events, operating-system file drag-and-drop, multi-finger dragging,
+keyboard dragging and a general Pointer Events implementation are out of scope.
 
 ## Make a widget draggable
 
@@ -96,11 +117,9 @@ todo.add(card);
 drag.makeDraggable(card, handle);
 ```
 
-In a Verrai component, pass its GWT-compatible widget and handle to this API after they have
-been added to their parent panel. Arbitrary DOM elements are not automatically widgets:
-this first alpha does not provide a general adapter for independently managed template DOM.
-Moving a widget also changes its widget parent and DOM position, so template ownership must
-allow that move.
+In a host application, pass the widget and its handle to this API after they have been added to
+their parent panel. Moving a widget changes its widget parent and DOM position, so the owner of
+the template must allow that move. See [What counts as a compatible widget](#what-counts-as-a-compatible-widget).
 
 ## Accept or reject a move
 
